@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QazChristmas — Жаңа Жылдық Дүкен</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --accent: #15803d;
+      --gold: #eab308;
+      --danger: #ef4444;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #14281d;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fde047;
+    }
+
+    .logo span {
+      color: #fff;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      max-width: 360px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .movie-btn {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fff;
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 12px rgba(220, 38, 38, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .movie-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.6);
+    }
+
+    .music-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fde047;
+      border: 1px solid rgba(253, 224, 71, 0.4);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .music-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .music-btn.playing {
+      background: #eab308;
+      color: #14281d;
+      border-color: #eab308;
+    }
+
+    .cart-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s;
+    }
+
+    .cart-btn:hover {
+      opacity: 0.92;
+    }
+
+    .cart-badge {
+      background: var(--gold);
+      color: #0f172a;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    /* Эффектті Жаңа жылдық таймер */
+    .ny-banner {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #1e3a2f 0%, #0f1f18 55%, #09130f 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 20px;
+      margin-bottom: 26px;
+      text-align: center;
+      border: 2px solid rgba(253, 224, 71, 0.35);
+      box-shadow: 0 14px 35px rgba(15, 31, 24, 0.35), inset 0 0 30px rgba(234, 179, 8, 0.12);
+    }
+
+    .ny-garland {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+      animation: twinkle 1.6s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.65; filter: drop-shadow(0 0 4px #fde047); }
+      100% { opacity: 1; filter: drop-shadow(0 0 12px #facc15); }
+    }
+
+    .ny-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fde047;
+      text-shadow: 0 0 16px rgba(253, 224, 71, 0.45);
+      margin-bottom: 6px;
+    }
+
+    .ny-subtitle {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .time-box {
+      min-width: 92px;
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s;
+    }
+
+    .time-box:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: #fde047;
+    }
+
+    .time-num {
+      display: block;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 0 14px rgba(253, 224, 71, 0.55);
+      line-height: 1.1;
+    }
+
+    .time-label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #e2e8f0;
+      margin-top: 4px;
+    }
+
+    .snow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12%;
+      color: rgba(255, 255, 255, 0.75);
+      user-select: none;
+      animation: fallSnow linear infinite;
+    }
+
+    @keyframes fallSnow {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(270px) rotate(360deg); opacity: 0.2; }
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .cat-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    .product-thumb {
+      height: 190px;
+      background: linear-gradient(135deg, #fef2f2, #f0fdf4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(20, 40, 29, 0.85);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .add-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .add-btn:hover {
+      opacity: 0.9;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      justify-content: flex-end;
+      z-index: 200;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: -6px 0 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-weight: 700;
+      padding: 4px 6px;
+    }
+
+    .drawer-footer {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .checkout-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      padding: 24px;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-box h3 {
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .movie-modal-box {
+      background: #0f172a;
+      color: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      border: 2px solid #eab308;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .movie-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .movie-header h3 {
+      color: #fde047;
+      font-size: 1.2rem;
+    }
+
+    .movie-screen {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020617;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .movie-screen video,
+    .movie-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+    }
+
+    .play-movie-btn {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.5);
+      transition: transform 0.2s;
+    }
+
+    .play-movie-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .movie-link-box {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .movie-link-box label {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .link-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .link-input-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #fff;
+      outline: none;
+    }
+
+    .open-link-btn {
+      background: #eab308;
+      color: #0f172a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .open-link-btn:hover {
+      background: #facc15;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" src="John_Williams_-_Somewhere_in_My_Memory_80341872.mp3" loop preload="auto"></audio>
+
+  <header>
+    <div class="logo">🎄 Qaz<span>Christmas</span></div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Тауар іздеу (шырша, жейде, пальто, сыйлық)..." />
+    </div>
+
+    <div class="header-actions">
+      <button class="movie-btn" id="openMovieBtn" type="button">
+        🎬 Home alone(Уйде жалгыз калганда 2)
+      </button>
+      <button class="music-btn" id="musicToggleBtn" type="button" title="Фондық музыканы қосу / өшіру">
+        🎵 Музыка
+      </button>
+      <button class="cart-btn" id="openCartBtn" type="button">
+        🛒 Себет <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="ny-banner" aria-label="Жаңа жылға дейінгі таймер">
+      <div class="snow-layer" id="snowLayer"></div>
+      <div class="ny-garland">✨ 🔴 🟡 🟢 🔵 🟡 🔴 ✨</div>
+      <h2 class="ny-title" id="nyBannerTitle">🎆 Жаңа Жылға дейін қалған уақыт (1 Қаңтар)</h2>
+      <p class="ny-subtitle">Мерекелік көңіл-күй мен сыйлықтар маусымы басталды!</p>
+
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span class="time-num" id="cdDays">00</span>
+          <span class="time-label">Күн</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cdHours">00</span>
+          <span class="time-label">Сағат</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cdMinutes">00</span>
+          <span class="time-label">Минут</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cdSeconds">00</span>
+          <span class="time-label">Секунд</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="categories" id="categoryButtons">
+      <button class="cat-btn active" data-category="all" type="button">Барлығы</button>
+      <button class="cat-btn" data-category="Рождество тауарлары" type="button">🎄 Рождество тауарлары</button>
+      <button class="cat-btn" data-category="Жейделер" type="button">👔 Жейделер</button>
+      <button class="cat-btn" data-category="Пальтолар" type="button">🧥 Пальтолар</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <div class="drawer-backdrop" id="cartDrawerBackdrop">
+    <aside class="cart-drawer">
+      <div class="drawer-header">
+        <h3>🛒 Сіздің себетіңіз</h3>
+        <button class="close-btn" id="closeCartBtn" type="button">×</button>
+      </div>
+
+      <div class="cart-items" id="cartItemsContainer"></div>
+
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span>Жалпы сома:</span>
+          <span id="cartTotal">0 ₸</span>
+        </div>
+        <button class="checkout-btn" id="openCheckoutBtn" type="button">Сатып алуды рәсімдеу</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-box">
+      <h3>Тапсырысты рәсімдеу</h3>
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label for="customerName">Аты-жөніңіз</label>
+          <input type="text" id="customerName" required placeholder="Мысалы: Әлихан Нұрлан" />
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">Телефон нөмірі</label>
+          <input type="tel" id="customerPhone" required placeholder="+7 (777) 123-45-67" />
+        </div>
+        <div class="form-group">
+          <label for="customerAddress">Жеткізу мекенжайы</label>
+          <input type="text" id="customerAddress" required placeholder="Қала, көше, үй" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="closeCheckoutBtn">Болдырмау</button>
+          <button type="submit" class="checkout-btn" style="flex: 1;">Растау</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="movieModal">
+    <div class="movie-modal-box">
+      <div class="movie-header">
+        <h3>🎬 Home alone(Уйде жалгыз калганда 2)</h3>
+        <button class="close-btn" id="closeMovieBtn" type="button" style="color: #fff;">×</button>
+      </div>
+
+      <div class="movie-screen" id="movieScreen">
+        <div id="moviePlaceholder">
+          <p style="font-size: 2.5rem; margin-bottom: 8px;">🎄🗽</p>
+          <p style="margin-bottom: 14px; color: #e2e8f0;">
+            Фильмді қосу үшін батырманы басыңыз:
+          </p>
+          <button class="play-movie-btn" id="startMovieBtn" type="button">▶ Косу</button>
+          <p id="movieStatusMsg" style="margin-top: 10px; font-size: 0.85rem; color: #fca5a5;"></p>
+        </div>
+
+        <video id="localMoviePlayer" controls>
+          <source src="home_alone_2.mp4" type="video/mp4" />
+        </video>
+
+        <iframe id="externalMovieFrame" allowfullscreen></iframe>
+      </div>
+
+      <div class="movie-link-box">
+        <label for="movieUrlInput">
+          Егер фильм қосылмаса, сайттың сілтемесін қойып көріңіз:
+        </label>
+        <div class="link-input-row">
+          <input
+            type="url"
+            id="movieUrlInput"
+            placeholder="Сайт сілтемесін осында қойыңыз (https://...)"
+          />
+          <button class="open-link-btn" id="loadMovieUrlBtn" type="button">Сілтемені қосу</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        title: "Мерекелік Шырша Әшекейлері Жиынтығы",
+        category: "Рождество тауарлары",
+        price: 14900,
+        emoji: "🎄",
+        image: "images/christmas-decor.jpg",
+        desc: "Қызыл және алтын түсті шыны ойыншықтар, жұлдыздар мен жылы шамдар."
+      },
+      {
+        id: 2,
+        title: "Рождестволық Сыйлық Қорабы & Кружка",
+        category: "Рождество тауарлары",
+        price: 11500,
+        emoji: "🎁",
+        image: "images/christmas-gift.jpg",
+        desc: "Атлас лентамен безендірілген сыйлық қорабы және мерекелік кружка."
+      },
+      {
+        id: 3,
+        title: "Қарағай Гирляндасы & Шамдар",
+        category: "Рождество тауарлары",
+        price: 9800,
+        emoji: "✨",
+        image: "images/christmas-decor.jpg",
+        desc: "Үйді жайлы мерекелік атмосфераға бөлейтін қысқы декор."
+      },
+      {
+        id: 4,
+        title: "Қар Бүршікті Мерекелік Жейде",
+        category: "Жейделер",
+        price: 16500,
+        emoji: "👔",
+        image: "images/holiday-shirt.jpg",
+        desc: "Қысқы қар бүршігі мен шырша өрнегі бар мақта жейде."
+      },
+      {
+        id: 5,
+        title: "Классикалық Қысқы Фланель Жейде",
+        category: "Жейделер",
+        price: 14200,
+        emoji: "👕",
+        image: "images/holiday-shirt.jpg",
+        desc: "Жұмсақ матадан тігілген, мерекелік кештерге ыңғайлы жейде."
+      },
+      {
+        id: 6,
+        title: "Мерекелік Кешкі Көйлек-Жейде",
+        category: "Жейделер",
+        price: 18900,
+        emoji: "✨",
+        image: "images/holiday-shirt.jpg",
+        desc: "Сәнді пішімді, қысқы салтанатты күндерге арналған жейде."
+      },
+      {
+        id: 7,
+        title: "Қою Қызыл Жүн Пальто",
+        category: "Пальтолар",
+        price: 64000,
+        emoji: "🧥",
+        image: "images/winter-coat.jpg",
+        desc: "Белбеулі, жылы жүннен тігілген талғампаз қысқы пальто."
+      },
+      {
+        id: 8,
+        title: "Қою Сұр Классикалық Пальто",
+        category: "Пальтолар",
+        price: 68500,
+        emoji: "🧥",
+        image: "images/winter-coat.jpg",
+        desc: "Суық күндерге арналған тығыз маталы, ұзын классикалық пальто."
+      },
+      {
+        id: 9,
+        title: "Мерекелік Қысқы Пальто",
+        category: "Пальтолар",
+        price: 72000,
+        emoji: "❄️",
+        image: "images/winter-coat.jpg",
+        desc: "Желден қорғайтын, заманауи қысқы сырт киім."
+      }
+    ];
+
+    let cart = [];
+    let activeCategory = "all";
+    let searchQuery = "";
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+
+    const productsGrid = document.getElementById("productsGrid");
+    const categoryButtons = document.querySelectorAll(".cat-btn");
+    const searchInput = document.getElementById("searchInput");
+
+    const cartDrawerBackdrop = document.getElementById("cartDrawerBackdrop");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
+
+    const checkoutModal = document.getElementById("checkoutModal");
+    const openCheckoutBtn = document.getElementById("openCheckoutBtn");
+    const closeCheckoutBtn = document.getElementById("closeCheckoutBtn");
+    const checkoutForm = document.getElementById("checkoutForm");
+
+    // 1 қаңтарға дейінгі таймер
+    function updateNewYearCountdown() {
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const targetYear = now.getMonth() === 0 && now.getDate() === 1 ? currentYear : currentYear + 1;
+      const newYearDate = new Date(targetYear, 0, 1, 0, 0, 0);
+      const diff = newYearDate - now;
+
+      const titleEl = document.getElementById("nyBannerTitle");
+      if (diff <= 0) {
+        titleEl.textContent = "🎉 Жаңа Жылыңызбен! 1 Қаңтар келді!";
+        document.getElementById("cdDays").textContent = "00";
+        document.getElementById("cdHours").textContent = "00";
+        document.getElementById("cdMinutes").textContent = "00";
+        document.getElementById("cdSeconds").textContent = "00";
+        return;
+      }
+
+      titleEl.textContent = `🎆 ${targetYear} Жаңа Жылға дейін қалған уақыт (1 Қаңтар)`;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMinutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cdSeconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    function createSnowflakes() {
+      const snowLayer = document.getElementById("snowLayer");
+      const symbols = ["❄", "❅", "❆", "✦"];
+      for (let i = 0; i < 22; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = symbols[i % symbols.length];
+        flake.style.left = (Math.random() * 100) + "%";
+        flake.style.fontSize = (10 + Math.random() * 14) + "px";
+        flake.style.animationDuration = (4 + Math.random() * 6) + "s";
+        flake.style.animationDelay = (Math.random() * 5) + "s";
+        snowLayer.appendChild(flake);
+      }
+    }
+
+    createSnowflakes();
+    updateNewYearCountdown();
+    setInterval(updateNewYearCountdown, 1000);
+
+    // Home alone 2 модальды терезесі
+    const movieModal = document.getElementById("movieModal");
+    const openMovieBtn = document.getElementById("openMovieBtn");
+    const closeMovieBtn = document.getElementById("closeMovieBtn");
+    const startMovieBtn = document.getElementById("startMovieBtn");
+    const moviePlaceholder = document.getElementById("moviePlaceholder");
+    const movieStatusMsg = document.getElementById("movieStatusMsg");
+    const localMoviePlayer = document.getElementById("localMoviePlayer");
+    const externalMovieFrame = document.getElementById("externalMovieFrame");
+    const movieUrlInput = document.getElementById("movieUrlInput");
+    const loadMovieUrlBtn = document.getElementById("loadMovieUrlBtn");
+
+    openMovieBtn.addEventListener("click", () => {
+      movieModal.classList.add("open");
+    });
+
+    function closeMovieModal() {
+      movieModal.classList.remove("open");
+      localMoviePlayer.pause();
+    }
+
+    closeMovieBtn.addEventListener("click", closeMovieModal);
+    movieModal.addEventListener("click", (e) => {
+      if (e.target === movieModal) closeMovieModal();
+    });
+
+    startMovieBtn.addEventListener("click", async () => {
+      bgMusic.pause();
+      updateMusicButton();
+      movieStatusMsg.textContent = "";
+
+      externalMovieFrame.style.display = "none";
+      localMoviePlayer.style.display = "block";
+      moviePlaceholder.style.display = "none";
+
+      try {
+        await localMoviePlayer.play();
+      } catch (_) {
+        localMoviePlayer.style.display = "none";
+        moviePlaceholder.style.display = "block";
+        movieStatusMsg.textContent =
+          "Фильм файлы қосылмады. Төменге сайт сілтемесін қойып көріңіз!";
+        movieUrlInput.focus();
+      }
+    });
+
+    function normalizeEmbedUrl(rawUrl) {
+      try {
+        const parsed = new URL(rawUrl);
+        if (parsed.hostname.includes("youtube.com") && parsed.searchParams.get("v")) {
+          return `https://www.youtube.com/embed/${parsed.searchParams.get("v")}`;
+        }
+        if (parsed.hostname.includes("youtu.be")) {
+          const id = parsed.pathname.replace("/", "");
+          if (id) return `https://www.youtube.com/embed/${id}`;
+        }
+        return rawUrl;
+      } catch (_) {
+        return rawUrl;
+      }
+    }
+
+    loadMovieUrlBtn.addEventListener("click", () => {
+      const raw = movieUrlInput.value.trim();
+      if (!raw) {
+        alert("Алдымен сайт сілтемесін енгізіңіз!");
+        return;
+      }
+
+      bgMusic.pause();
+      updateMusicButton();
+      localMoviePlayer.pause();
+      localMoviePlayer.style.display = "none";
+      moviePlaceholder.style.display = "none";
+
+      externalMovieFrame.src = normalizeEmbedUrl(raw);
+      externalMovieFrame.style.display = "block";
+    });
+
+    // Фондық музыка
+    bgMusic.volume = 0.35;
+
+    function updateMusicButton() {
+      if (!bgMusic.paused) {
+        musicToggleBtn.classList.add("playing");
+        musicToggleBtn.textContent = "🔊 Музыка ойнап тұр";
+      } else {
+        musicToggleBtn.classList.remove("playing");
+        musicToggleBtn.textContent = "🎵 Музыка";
+      }
+    }
+
+    musicToggleBtn.addEventListener("click", async () => {
+      try {
+        if (bgMusic.paused) {
+          await bgMusic.play();
+        } else {
+          bgMusic.pause();
+        }
+        updateMusicButton();
+      } catch (err) {
+        console.warn("Музыканы қосу мүмкін болмады:", err);
+      }
+    });
+
+    // Дүкен функциялары
+    function formatPrice(num) {
+      return num.toLocaleString("ru-RU") + " ₸";
+    }
+
+    function renderProducts() {
+      const filtered = products.filter((item) => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchSearch =
+          item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          item.desc.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          item.category.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        productsGrid.innerHTML = `<p class="empty-msg" style="grid-column: 1 / -1;">Іздеу бойынша тауар табылмады.</p>`;
+        return;
+      }
+
+      productsGrid.innerHTML = filtered
+        .map(
+          (product) => `
+          <div class="product-card">
+            <div class="product-thumb">
+              <span class="product-cat-tag">${product.category}</span>
+              <img
+                src="${product.image}"
+                alt="${product.title}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+              />
+              <span style="display: none;">${product.emoji}</span>
+            </div>
+            <div class="product-body">
+              <div>
+                <div class="product-title">${product.title}</div>
+                <p class="product-desc">${product.desc}</p>
+              </div>
+              <div class="product-footer">
+                <span class="price">${formatPrice(product.price)}</span>
+                <button class="add-btn" type="button" data-add-id="${product.id}">+ Себетке</button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalSum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      cartCount.textContent = totalQty;
+      cartTotal.textContent = formatPrice(totalSum);
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<p class="empty-msg">Себет әзірге бос.</p>`;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight: 700;">${item.emoji} ${item.title}</div>
+              <div style="font-size: 0.88rem; color: #64748b;">${formatPrice(item.price)}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" type="button" data-dec-id="${item.id}">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" type="button" data-inc-id="${item.id}">+</button>
+              <button class="remove-btn" type="button" data-del-id="${item.id}" title="Өшіру">✕</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    productsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add-id]");
+      if (!btn) return;
+      addToCart(Number(btn.dataset.addId));
+    });
+
+    cartItemsContainer.addEventListener("click", (e) => {
+      const decBtn = e.target.closest("[data-dec-id]");
+      if (decBtn) return changeQty(Number(decBtn.dataset.decId), -1);
+
+      const incBtn = e.target.closest("[data-inc-id]");
+      if (incBtn) return changeQty(Number(incBtn.dataset.incId), 1);
+
+      const delBtn = e.target.closest("[data-del-id]");
+      if (delBtn) return removeFromCart(Number(delBtn.dataset.delId));
+    });
+
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        categoryButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    openCartBtn.addEventListener("click", () => {
+      cartDrawerBackdrop.classList.add("open");
+    });
+
+    closeCartBtn.addEventListener("click", () => {
+      cartDrawerBackdrop.classList.remove("open");
+    });
+
+    cartDrawerBackdrop.addEventListener("click", (e) => {
+      if (e.target === cartDrawerBackdrop) {
+        cartDrawerBackdrop.classList.remove("open");
+      }
+    });
+
+    openCheckoutBtn.addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Алдымен себетке тауар салыңыз!");
+        return;
+      }
+      checkoutModal.classList.add("open");
+    });
+
+    closeCheckoutBtn.addEventListener("click", () => {
+      checkoutModal.classList.remove("open");
+    });
+
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const totalSum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      alert(`Мерекеңізбен, ${name}! Тапсырысыңыз қабылданды.\nТөлем сомасы: ${formatPrice(totalSum)}`);
+
+      cart = [];
+      renderCart();
+      checkoutForm.reset();
+      checkoutModal.classList.remove("open");
+      cartDrawerBackdrop.classList.remove("open");
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
